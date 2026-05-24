@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #070b15;
+  --signal: #4f93f5;
+  --flow: #36d2e0;
+  --gold: #f0bd5c;
+  --slate: #8b9ab8;
+  --ghost: #e4ebf7;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--ink);
+  color: var(--ghost);
+}
+
+body {
+  background-color: #070b15;
+  background-image:
+    radial-gradient(ellipse 1180px 680px at 10% -12%, rgba(79, 147, 245, 0.20), transparent 60%),
+    radial-gradient(ellipse 980px 560px at 92% 0%, rgba(54, 210, 224, 0.11), transparent 62%),
+    radial-gradient(ellipse 1320px 780px at 50% 126%, rgba(139, 154, 184, 0.10), transparent 60%);
+  font-family: "Spectral", Georgia, ui-serif, serif;
+  letter-spacing: 0.002em;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: rgba(79, 147, 245, 0.34); color: #f3f8ff; }
+
+.display { font-family: "Bricolage Grotesque", Georgia, ui-serif, serif; font-weight: 700; letter-spacing: -0.011em; }
+.zh { font-family: "Noto Sans SC", sans-serif; font-weight: 500; }
+.label-mono {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0.26em; text-transform: uppercase; font-size: 0.62rem; color: #7fb3ff;
+}
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+.azure-text {
+  color: #aecdff;
+  text-shadow: 0 0 26px rgba(79, 147, 245, 0.62), 0 0 72px rgba(43, 111, 230, 0.30);
+}
+.teal-text {
+  color: #a8f0f4;
+  text-shadow: 0 0 22px rgba(54, 210, 224, 0.55);
+}
+.amber-text {
+  color: #fbe3b3;
+  text-shadow: 0 0 24px rgba(240, 189, 92, 0.55);
+}
+.silver-text {
+  color: #d2d9ea;
+  text-shadow: 0 0 20px rgba(139, 154, 184, 0.45);
+}
+
+/* civic instrument panel — chamber glass over slate */
+.holo {
+  background: linear-gradient(155deg, rgba(23, 34, 56, 0.66), rgba(8, 12, 24, 0.92));
+  border: 1px solid rgba(127, 179, 255, 0.12);
+  backdrop-filter: blur(10px);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.holo:hover { border-color: rgba(79, 147, 245, 0.40); box-shadow: 0 0 40px -16px rgba(79, 147, 245, 0.5); }
+
+/* engraved divider — signal → flow → slate */
+.rule-civic {
+  background: linear-gradient(90deg, transparent, rgba(79,147,245,0.7) 16%, rgba(54,210,224,0.5) 50%, rgba(139,154,184,0.5) 84%, transparent);
+}
+
+/* faint coordination grid backdrop */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(139, 154, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 154, 184, 0.05) 1px, transparent 1px);
+  background-size: 46px 46px;
+}
+
+/* animated dash flow for network / logistics / pipeline lines */
+@keyframes flow { to { stroke-dashoffset: -36; } }
+.flow { stroke-dasharray: 4 8; animation: flow 1.4s linear infinite; }
+
+@keyframes pulseGlow { 0%,100% { opacity: 0.45; } 50% { opacity: 1; } }
+.pulse { animation: pulseGlow 2.4s ease-in-out infinite; }
+
+@keyframes drift { 0% { transform: translateY(0); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0); } }
+.drift { animation: drift 7s ease-in-out infinite; }
+
+@keyframes riseIn { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+.rise-in { animation: riseIn 0.9s cubic-bezier(0.2,0.7,0.2,1) both; }
+.lang-fade { animation: riseIn 0.42s ease both; }
+
+/* scanning ticker */
+@keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.ticker { animation: ticker 46s linear infinite; }
+
+/* slow rotation for seals / orbitals */
+@keyframes spinslow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spinslow 30s linear infinite; transform-origin: center; }
+
+/* blinking caret */
+@keyframes blink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+.caret { animation: blink 1s step-end infinite; }
+
+::-webkit-scrollbar { width: 10px; background: #070b15; }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #172238, #143038); border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #4f93f5; }
